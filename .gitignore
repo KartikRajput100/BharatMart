@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files (passwords and API keys)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Build files
+dist/
+build/
+
+# Logs
+npm-debug.log*
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
