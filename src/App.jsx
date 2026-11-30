@@ -37,7 +37,7 @@ function App() {
 const [productsLoading, setProductsLoading] = useState(true);
 
 useEffect(() => {
-  fetch("http://localhost:5000/api/products")
+  fetch("https://bharatmart-mbtu.onrender.com/api/products")
     .then((response) => {
 
       if (!response.ok) {
@@ -188,7 +188,7 @@ async function placeOrder(event) {
     // COD PAYMENT
     if (orderData.paymentMethod === "cod") {
       const response = await fetch(
-        "http://localhost:5000/api/orders",
+        "https://bharatmart-mbtu.onrender.com/api/orders",
         {
           method: "POST",
           headers: {
@@ -222,7 +222,7 @@ async function placeOrder(event) {
 
     // Create Razorpay order
     const createResponse = await fetch(
-      "http://localhost:5000/api/payments/create-order",
+      "https://bharatmart-mbtu.onrender.com/api/payments/create-order",
       {
         method: "POST",
         headers: {
@@ -261,7 +261,7 @@ async function placeOrder(event) {
         try {
           // Verify payment and save order
           const verifyResponse = await fetch(
-            "http://localhost:5000/api/payments/verify-payment",
+            "https://bharatmart-mbtu.onrender.com/api/payments/verify-payment",
             {
               method: "POST",
               headers: {

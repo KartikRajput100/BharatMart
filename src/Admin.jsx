@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import "./Admin.css";
 
-const API_URL = "http://localhost:5000/api/products";
-const ORDER_URL = "http://localhost:5000/api/orders";
+const API_URL = "https://bharatmart-mbtu.onrender.com/api/products";
+const ORDER_URL = "https://bharatmart-mbtu.onrender.com/api/orders";
 
 function Admin() {
   const [products, setProducts] = useState([]);
