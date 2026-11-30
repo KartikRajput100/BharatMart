@@ -55,24 +55,33 @@ function Admin() {
   }
 
   // Fetch orders
-  async function fetchOrders() {
-    try {
-      setOrdersLoading(true);
+ 
+async function fetchOrders() {
+  try {
+    setOrdersLoading(true);
 
-      const response = await fetch(ORDER_URL);
+    const token = localStorage.getItem("adminToken");
 
-      if (!response.ok) {
-        throw new Error("Orders load nahi hue");
-      }
+    const response = await fetch(ORDER_URL, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
 
-      const data = await response.json();
-      setOrders(data);
-    } catch (error) {
-      console.error("Orders Error:", error);
-    } finally {
-      setOrdersLoading(false);
+    if (!response.ok) {
+      throw new Error("Orders load nahi hue. Please login again.");
     }
+
+    const data = await response.json();
+    setOrders(data);
+
+  } catch (error) {
+    console.error("Orders Error:", error);
+  } finally {
+    setOrdersLoading(false);
   }
+}
+
 
   useEffect(() => {
     fetchProducts();

@@ -4,6 +4,7 @@ const router = express.Router();
 
 const Order = require("../models/Order");
 const Product = require("../models/Product");
+const authMiddleware = require("../middleware/authMiddleware");
 
 // POST: Create new order
 router.post("/", async (req, res) => {
@@ -106,7 +107,7 @@ router.post("/", async (req, res) => {
 });
 
 // GET: All orders
-router.get("/", async (req, res) => {
+router.get("/", authMiddleware, async (req, res) => {
   try {
     const orders = await Order.find().sort({ createdAt: -1 });
 
